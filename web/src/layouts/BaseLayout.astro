@@ -1,0 +1,66 @@
+---
+/**
+ * The frontend's shared infrastructure: charset, viewport, global tokens, theme
+ * bootstrap. Cross-cutting page mechanics live here exactly once.
+ *
+ * It stays dumb and mechanical. Nav, headings and feature markup belong to the
+ * pages, not to this file. Page-level differences travel as props.
+ */
+import '../shared/tokens.css'
+
+interface Props {
+  title: string
+  description: string
+}
+
+const { title, description } = Astro.props
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <slot name="head" />
+    <script is:inline>
+      // Applied before first paint so a stored preference never flashes the
+      // wrong theme. Absent a preference, the OS setting drives it via CSS.
+      const stored = localStorage.getItem('theme')
+      if (stored === 'dark' || stored === 'light') {
+        document.documentElement.dataset.theme = stored
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+      <slot />
+    </div>
+  </body>
+</html>
+
+<style>
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 40px 20px 90px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--panel);
+    color: var(--ink);
+    border: 1px solid var(--signal);
+    border-radius: 4px;
+    padding: 10px 16px;
+    z-index: 10;
+  }
+
+  .skip:focus {
+    left: 12px;
+    top: 12px;
+  }
+</style>

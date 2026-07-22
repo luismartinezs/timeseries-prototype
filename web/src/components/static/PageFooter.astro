@@ -1,0 +1,26 @@
+---
+/** Static: provenance. */
+---
+
+<footer>
+  <p>
+    Astro renders this page; the Vue islands poll a small Python API that reads the
+    DuckDB file the aggregator writes. Charts are inline SVG, so no plotting library
+    ships to the browser.
+  </p>
+</footer>
+
+<style>
+  footer {
+    margin-top: 3.5em;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.2em;
+    color: var(--muted);
+    font-size: var(--t-sm);
+  }
+
+  footer p {
+    max-width: 70ch;
+    margin: 0;
+  }
+</style>

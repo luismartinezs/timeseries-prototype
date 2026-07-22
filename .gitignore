@@ -1,0 +1,48 @@
+# Everything ignored here is reproducible from a clean checkout: `make setup`
+# rebuilds the toolchains, `make dev` regenerates the data. Nothing below is
+# worth a commit, and `make nuke` deletes the lot.
+
+# --- toolchains, from `make setup` --------------------------------------
+.venv/
+node_modules/
+
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- web build output, from `make build` and the dev server --------------
+web/dist/
+web/.astro/
+
+# Lockfiles are deliberately NOT ignored. `web/bun.lock` is the only record of
+# which versions actually worked, and a prototype whose deps silently drift is
+# a prototype that stops reproducing.
+
+# --- pipeline data + logs, from `make dev` -------------------------------
+data/
+.logs/
+.logs_dev.txt
+*.duckdb
+*.duckdb.wal
+
+# --- secrets ---------------------------------------------------------------
+# Every tunable in src/config.py reads an env var, so a .env here is the file in
+# the tree most likely to hold something that should not leave the machine.
+# Ignored before it exists rather than after.
+.env
+.env.*
+!.env.example
+
+# --- editors and OS ------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# --- agent config ---------------------------------------------------------
+# settings.json is shared project config and belongs in git; the .local variant
+# is per-machine and does not.
+.claude/settings.local.json

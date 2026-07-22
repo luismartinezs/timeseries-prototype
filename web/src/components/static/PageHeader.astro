@@ -1,0 +1,77 @@
+---
+/** Static: the page's thesis and the pipeline it describes. Never interactive. */
+interface Props {
+  apiUrl: string
+}
+
+const { apiUrl } = Astro.props
+const stages = ['Binance API', 'Redpanda', 'window + score', 'DuckDB', 'this page']
+---
+
+<header>
+  <h1>Watching prices move, and noticing when they move oddly</h1>
+  <p class="lede">
+    A live data pipeline. It checks the price of a few cryptocurrencies once a
+    second, keeps a rolling picture of the last minute, and raises a flag whenever
+    a price stops looking like its own recent history. Every number below is read
+    from the running system.
+  </p>
+
+  <ol class="pipeline" aria-label="Pipeline stages, in order">
+    {stages.map((stage, i) => <li class={i === stages.length - 1 ? 'last' : ''}>{stage}</li>)}
+  </ol>
+
+  <p class="src muted">Reading from <code>{apiUrl}</code></p>
+</header>
+
+<style>
+  header {
+    margin-bottom: 2.4em;
+  }
+
+  .lede {
+    color: var(--muted);
+    max-width: 64ch;
+    margin: 0 0 2em;
+    font-size: var(--t-lg);
+  }
+
+  /* A genuine sequence, so an ordered list is the honest element. */
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin: 0 0 1em;
+    padding: 0;
+    list-style: none;
+    font: var(--t-sm)/1 var(--mono);
+  }
+
+  /* Five pills, each of which used to carry its own 1px rule, so the first thing
+     under the headline was a row of boxes. The panel-against-ground difference
+     already separates them; the border was doing the same job a second time. */
+  .pipeline li {
+    background: var(--panel);
+    border-radius: 3px;
+    padding: 7px 11px;
+    box-shadow: var(--shadow);
+  }
+
+  .pipeline li:not(:first-child)::before {
+    content: '→ ';
+    color: var(--muted);
+    margin-right: 6px;
+  }
+
+  /* The last stage is this page, so it is the one pill that gets an edge. */
+  .pipeline li.last {
+    box-shadow: inset 0 0 0 1px var(--signal);
+    color: var(--signal);
+  }
+
+  .src {
+    font-size: var(--t-sm);
+    margin: 0;
+  }
+</style>

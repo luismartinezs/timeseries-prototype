@@ -1,0 +1,12 @@
+[project]
+name = "timeseries-prototype"
+version = "0.1.0"
+description = "Redpanda -> Python stream aggregator -> DuckDB time-series prototype"
+requires-python = ">=3.11"
+dependencies = [
+    "kafka-python>=2.2.0",
+    "duckdb>=1.1.0",
+]
+
+[tool.uv]
+package = false

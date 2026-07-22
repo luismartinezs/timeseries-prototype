@@ -1,0 +1,38 @@
+---
+/**
+ * The page composes static content and interactive islands. It holds no logic
+ * of its own; the split is purely rendering mode.
+ *
+ * Static (.astro): header, explanation, footer. Ships zero JavaScript.
+ * Interactive (.vue): anything that reads live data. Hydrated on load, except
+ * the trace, which is below the fold and hydrates when it scrolls into view.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro'
+import PageHeader from '../components/static/PageHeader.astro'
+import HowItWorks from '../components/static/HowItWorks.astro'
+import PageFooter from '../components/static/PageFooter.astro'
+import StatusStrip from '../components/interactive/StatusStrip.vue'
+import LiveMetrics from '../components/interactive/LiveMetrics.vue'
+import AnomalyFeed from '../components/interactive/AnomalyFeed.vue'
+import PipelineTrace from '../components/interactive/PipelineTrace.vue'
+
+const apiUrl = import.meta.env.PUBLIC_API_URL ?? 'http://127.0.0.1:8787'
+const symbols = (import.meta.env.PUBLIC_SYMBOLS ?? 'BTCUSDT,ETHUSDT,SOLUSDT').split(',')
+---
+
+<BaseLayout
+  title="Live market stream: windows and anomalies"
+  description="A streaming pipeline reading crypto prices once a second, summarising them into rolling windows, and flagging anything that stops looking like its own recent history."
+>
+  <PageHeader apiUrl={apiUrl} />
+  <StatusStrip client:load />
+
+  <main id="main">
+    <LiveMetrics client:load />
+    <AnomalyFeed client:load />
+    <HowItWorks />
+    <PipelineTrace symbols={symbols} client:visible />
+  </main>
+
+  <PageFooter />
+</BaseLayout>

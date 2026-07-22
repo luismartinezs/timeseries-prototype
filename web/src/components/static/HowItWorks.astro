@@ -1,0 +1,97 @@
+---
+/** Static: the plain-English explanation. Pure content, zero JS shipped. */
+const steps = [
+  {
+    name: 'Watch',
+    body: 'A small script asks a public price service what a few coins cost, once every second, forever. Each answer becomes one event.',
+  },
+  {
+    name: 'Queue',
+    body: 'Events go into a queue rather than straight into a database. The watcher never waits for anything downstream, and the events are kept, so a reader that crashes picks up where it left off instead of losing the gap.',
+  },
+  {
+    name: 'Summarise',
+    body: 'A reader keeps the last minute of prices in memory and, every few seconds, writes down what that stretch looked like: how many prices arrived, the average, the cheapest, the dearest, how jumpy it was.',
+  },
+  {
+    name: 'Judge',
+    body: 'Within each stretch it asks whether any price was far from normal for that stretch. Not a fixed rule like "alert above $70,000", but a relative one: unusual compared to how this thing has been behaving lately.',
+  },
+  {
+    name: 'Keep',
+    body: 'The summaries go into a single file on disk that answers questions like "average by minute, last hour" in milliseconds, because it stores each column separately instead of each row.',
+  },
+]
+---
+
+<section>
+  <h2 id="how">How it works</h2>
+  <ol class="steps">
+    {
+      steps.map((step, i) => (
+        <li class="step">
+          <h3>
+            <span class="idx" aria-hidden="true">{i + 1}</span>
+            {step.name}
+          </h3>
+          <p>{step.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  /* Five columns across put roughly twenty characters on a line, which is closer
+     to a newspaper stock listing than to prose. Three columns is the widest this
+     can go and still read; the fifth step wrapping onto a second row is fine,
+     because the numbering carries the order now rather than the layout. */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    background: var(--panel);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    padding: 16px 18px 18px;
+  }
+
+  .step h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font: 500 var(--t-label)/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin: 0 0 0.7em;
+  }
+
+  /* This really is a sequence, and it is the same sequence as the pipeline in
+     the page header, so it gets the same numbered-disc treatment as the trace
+     below. Hidden from assistive tech: the <ol> already conveys the order. */
+  .idx {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--signal) 6%, transparent);
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  .step p {
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+</style>
